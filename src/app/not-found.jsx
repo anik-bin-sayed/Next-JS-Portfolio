@@ -2,54 +2,57 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft, House } from "lucide-react";
 
 const NotFound = () => {
   const router = useRouter();
 
   return (
-    <div className="relative w-full min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black overflow-hidden flex items-center justify-center px-6 py-12">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+    <div className="relative flex min-h-[85vh] items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6 sm:pt-36">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="grid-bg absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_40%,#000,transparent)]" />
+        <div className="absolute left-1/2 top-1/3 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[130px]" />
       </div>
 
-      <div className="absolute top-20 left-10 w-16 h-16 border-2 border-purple-500/30 rounded-lg rotate-12 animate-float"></div>
-      <div className="absolute bottom-20 right-10 w-24 h-24 border-2 border-pink-500/30 rounded-full animate-float-delayed"></div>
-      <div className="absolute top-1/3 right-1/4 w-8 h-8 bg-white/5 rounded-full blur-sm animate-pulse"></div>
-
-      <div className="relative z-10 text-center max-w-2xl">
-        <div className="relative mb-8">
-          <h1 className="text-9xl md:text-[12rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 animate-pulse">
-            404
-          </h1>
-          <div className="absolute inset-0 text-9xl md:text-[12rem] font-black tracking-tighter text-white/10 blur-md -z-10">
-            404
-          </div>
-        </div>
-
-        <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mb-8 rounded-full animate-pulse"></div>
-
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-          Oops! Page not found
-        </h2>
-        <p className="text-gray-400 mb-8 max-w-md mx-auto">
-          The page you're looking for doesn't exist or has been moved. Let's get
-          you back on track.
+      <div className="relative mx-auto w-full max-w-2xl text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+          404 — Page not found
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <p
+          aria-hidden
+          className="mt-6 select-none font-display text-[clamp(7rem,22vw,12rem)] italic leading-none text-transparent [-webkit-text-stroke:1px_var(--outline)]"
+        >
+          404
+        </p>
+
+        <h1 className="-mt-4 text-3xl font-semibold tracking-[-0.03em] text-cream sm:text-4xl">
+          This page took a{" "}
+          <span className="font-display font-normal italic text-accent">
+            wrong turn.
+          </span>
+        </h1>
+
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
+          The page you&apos;re looking for doesn&apos;t exist or has been
+          moved. Let&apos;s get you back on track.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
+            type="button"
             onClick={() => router.back()}
-            className="px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white font-medium hover:bg-white/20 transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-wash px-6 py-3 text-sm font-semibold text-cream transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
-            ← Go Back
+            <ArrowLeft className="h-4 w-4" />
+            Go back
           </button>
           <Link
             href="/"
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent-solid px-6 py-3 text-sm font-semibold text-on-accent transition-all duration-300 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
-            Take Me Home
+            <House className="h-4 w-4" />
+            Back home
           </Link>
         </div>
       </div>

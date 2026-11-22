@@ -23,27 +23,31 @@ const projectsData = [
     featured: false,
     category: "frontend",
   },
+
   {
     id: 3,
-    title: "Advanced User Management & Authentication System",
+    title: "Learn Hub – Full-Stack Learning Management System",
     description:
-      "A robust full-stack application implementing secure user authentication and authorization using Django REST Framework and React. Includes JWT login, email verification, OTP-based login, password recovery, and role-based access control.",
-    image: "/images/Portfolio/user_management.jpg",
-    demo: "#",
-    github:
-      "https://github.com/anik-bin-sayed/user_management_system_with_full_security",
+      "A full-stack Learning Management System (LMS) built with React and FastAPI. Features include course management, student enrollment, paid and free courses, secure authentication, student dashboards, and SSLCommerz payment gateway integration. Provides a seamless learning experience with dedicated course management and payment workflows.",
+    image: "/images/Portfolio/learn_hub.png",
+    demo: "https://course-management-system-cms-pi.vercel.app/",
+    github: "https://github.com/anik-bin-sayed/Course-Management-System-CMS-",
     tech: [
       "React",
+      "Vite",
       "Redux Toolkit Query",
-      "Lazy Loading",
-      "Django",
-      "Rest Framework",
-      "Postgres",
-      "tailwind css",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "JWT Authentication",
+      "SSLCommerz",
+      "Tailwind CSS",
     ],
-    featured: false,
+    featured: true,
     category: "fullstack",
   },
+
   {
     id: 4,
     title: "Blog Platform",

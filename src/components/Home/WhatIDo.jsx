@@ -1,122 +1,85 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Boxes, CodeXml, MonitorSmartphone } from "lucide-react";
 
-import React, { useEffect, useRef, useState } from "react";
-import LinkButton from "../ui/LinkButton";
-import { FaDesktop } from "react-icons/fa";
-import { TbWorldCheck } from "react-icons/tb";
-import { SiVorondesign } from "react-icons/si";
+import Reveal from "../ui/Reveal";
+import SectionLabel from "../ui/SectionLabel";
+
+const services = [
+  {
+    icon: MonitorSmartphone,
+    title: "Web design",
+    description:
+      "Clean, modern interfaces designed with intent — clear hierarchy, generous whitespace and a layout that feels right on every screen.",
+  },
+  {
+    icon: CodeXml,
+    title: "Frontend engineering",
+    description:
+      "Interactive, high-performance UIs built with React and Next.js, focused on reusable components and clean, maintainable code.",
+  },
+  {
+    icon: Boxes,
+    title: "Full-stack development",
+    description:
+      "Complete products — APIs, databases, authentication and deployment — integrated into one reliable, scalable application.",
+  },
+];
 
 const WhatIDo = () => {
-  const [inView, setInView] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    const element = sectionRef.current;
-    if (element) observer.observe(element);
-    return () => {
-      if (element) observer.unobserve(element);
-    };
-  }, []);
-
-  const services = [
-    {
-      title: "WEB DESIGN",
-      description:
-        "I design clean, modern, and responsive user interfaces using the latest design trends. My focus is on creating visually appealing layouts that provide a smooth user experience across all devices.",
-      icon: <FaDesktop className="w-8 h-8 text-rose-400" />,
-    },
-    {
-      title: "FRONTEND DEVELOPMENT",
-      description:
-        "I build interactive and dynamic user interfaces using React and Next.js. I focus on performance, reusable components, and writing clean, maintainable code.",
-      icon: <SiVorondesign className="w-8 h-8 text-rose-400" />,
-    },
-    {
-      title: "FULL STACK DEVELOPMENT",
-      description:
-        "I develop complete web applications by integrating frontend and backend technologies. From API integration to database handling, I can build functional and scalable solutions.",
-      icon: <TbWorldCheck className="w-8 h-8 text-rose-400" />,
-    },
-  ];
-
   return (
     <section
-      ref={sectionRef}
-      className="relative w-full bg-black text-white py-20 md:py-28 overflow-hidden"
+      id="services"
+      className="relative border-y border-line py-24 sm:py-28"
     >
-      <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
-
-      <div className="absolute top-20 left-1/4 w-72 h-72 bg-rose-500/10 blur-[100px] rounded-full" />
-      <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-indigo-500/10 blur-[120px] rounded-full" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <div
-            className={`inline-flex mb-4 transition-all duration-700 ${
-              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-            style={{ transitionDelay: "100ms" }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-wide text-rose-400 border border-rose-500/30 rounded-full px-4 py-1.5 bg-rose-500/5">
-              What I Do
-            </span>
-          </div>
-
-          <div
-            className={`transition-all duration-700 ${
-              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-            style={{ transitionDelay: "200ms" }}
-          >
-            <h2 className="text-xl sm:text-xl md:text-2xl font-medium tracking-tight mb-4">
-              From understanding your requirements,
-              <br />
-              designing a blueprint and delivering the final product,
-              <br />I do everything that falls in between these lines.
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <Reveal>
+            <SectionLabel index="03">Services</SectionLabel>
+            <h2 className="mt-5 max-w-xl text-3xl font-semibold leading-[1.05] tracking-[-0.035em] text-cream sm:text-4xl lg:text-[2.9rem]">
+              From first idea to{" "}
+              <span className="font-display font-normal italic text-accent">
+                final launch.
+              </span>
             </h2>
-            <LinkButton text="View Portfolio" link="/portfolio" />
-          </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="max-w-sm text-sm leading-relaxed text-muted lg:text-right">
+              Understanding your requirements, designing a blueprint and
+              delivering the final product — I do everything in between.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className={`group relative p-6 md:p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-rose-500/30 transition-all duration-300 hover:scale-[1.02] ${
-                inView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-10"
-              }`}
-              style={{ transitionDelay: `${300 + index * 100}ms` }}
-            >
-              <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-rose-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="mt-14 border-t border-line">
+          {services.map(({ icon: Icon, title, description }, index) => (
+            <Reveal key={title} delay={index * 90}>
+              <Link
+                href="/service"
+                className="group grid gap-5 border-b border-line py-8 transition-colors duration-300 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8"
+              >
+                <span className="flex items-center gap-4">
+                  <span className="font-mono text-xs text-muted">
+                    0{index + 1}
+                  </span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-wash text-accent transition-colors duration-300 group-hover:border-accent/30 group-hover:bg-accent/10">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                </span>
 
-              <div className="relative z-10">
-                <div className="mb-5 inline-flex p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 group-hover:bg-rose-500/20 transition-colors">
-                  {service.icon}
-                </div>
+                <span className="grid gap-3 md:grid-cols-[0.9fr_1.4fr] md:items-center md:gap-10">
+                  <span className="text-2xl font-medium tracking-tight text-cream transition-colors duration-300 group-hover:text-accent sm:text-[1.7rem]">
+                    {title}
+                  </span>
+                  <span className="max-w-xl text-sm leading-relaxed text-muted">
+                    {description}
+                  </span>
+                </span>
 
-                <h3 className="text-xl font-semibold mb-3 tracking-tight">
-                  {service.title}
-                </h3>
-
-                <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-                  {service.description}
-                </p>
-
-                <div className="mt-5 w-12 h-px bg-linear-to-r from-rose-500 to-transparent group-hover:w-full transition-all duration-500" />
-              </div>
-            </div>
+                <span className="hidden h-11 w-11 items-center justify-center rounded-full border border-line text-cream transition-all duration-300 group-hover:border-accent group-hover:bg-accent-solid group-hover:text-on-accent sm:flex">
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

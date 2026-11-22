@@ -1,16 +1,21 @@
 import HeroSection from "@/components/Home/HeroSection";
-import React from "react";
+import TechMarquee from "@/components/Home/TechMarquee";
 import AboutHomeSection from "@/components/Home/AboutHomeSection";
+import FeaturedWork from "@/components/Home/FeaturedWork";
 import WhatIDo from "@/components/Home/WhatIDo";
+import ContactCta from "@/components/Home/ContactCta";
 
-const page = () => {
+const HomePage = () => {
   return (
     <>
       <HeroSection />
+      <TechMarquee />
       <AboutHomeSection />
+      <FeaturedWork />
       <WhatIDo />
+      <ContactCta />
     </>
   );
 };
 
-export default page;
+export default HomePage;

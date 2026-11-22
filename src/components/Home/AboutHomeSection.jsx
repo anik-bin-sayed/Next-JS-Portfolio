@@ -1,139 +1,108 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Layers, PenTool, Sparkles } from "lucide-react";
 
-import React, { useEffect, useState, useRef } from "react";
-import LinkButton from "../ui/LinkButton";
+import Reveal from "../ui/Reveal";
+import SectionLabel from "../ui/SectionLabel";
+
+const principles = [
+  {
+    icon: Layers,
+    title: "Clean architecture",
+    description:
+      "Readable, maintainable code with clear boundaries — built to scale as the product grows.",
+  },
+  {
+    icon: PenTool,
+    title: "Design-minded",
+    description:
+      "Interfaces that feel as good as they look, with careful spacing, motion and accessibility.",
+  },
+  {
+    icon: Sparkles,
+    title: "Always learning",
+    description:
+      "Continuously exploring better tools, patterns and practices to ship stronger work.",
+  },
+];
 
 const AboutHomeSection = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [inView, setInView] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    let frame;
-
-    const handleMove = (e) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        setMousePosition({ x: e.clientX, y: e.clientY });
-        frame = undefined;
-      });
-    };
-
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    const element = sectionRef.current;
-    if (element) observer.observe(element);
-    return () => {
-      if (element) observer.unobserve(element);
-    };
-  }, []);
-
-  const techStack = [
-    "Python",
-    "Django",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Tailwind CSS",
-  ];
-
-  const cards = [
-    "I am a passionate web developer focused on building modern and scalable web applications. I am strengthening my skills in React, Next.js, and backend technologies while continuously improving my problem-solving abilities.",
-    "I enjoy turning ideas into real-world projects. From designing responsive user interfaces to working with APIs and databases, I am constantly exploring new tools and best practices to write clean and efficient code.",
-    "I am highly motivated to grow as a software developer and build impactful products. I believe in continuous learning, experimenting with new technologies, and improving every day to reach a professional level in the tech industry.",
-  ];
-
   return (
     <section
-      ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center bg-black text-white overflow-hidden px-4 sm:px-6 py-20 md:py-28"
+      id="about"
+      className="relative overflow-hidden border-b border-line py-24 sm:py-28"
     >
-      <div className="absolute inset-0 bg-linear-to-b from-black to-gray-900" />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute left-[-10%] top-1/3 h-80 w-80 rounded-full bg-accent/[0.06] blur-[120px]" />
+      </div>
 
-      <div
-        className="absolute w-96 h-96 bg-rose-500/5 blur-[100px] rounded-full transition-transform duration-300 ease-out will-change-transform"
-        style={{
-          transform: `translate(${mousePosition.x * 0.015}px, ${mousePosition.y * 0.015}px)`,
-        }}
-      />
-
-      <div className="max-w-7xl w-full mx-auto relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div
-            className={`space-y-6 transition-all duration-700 ${
-              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-            style={{ transitionDelay: "100ms" }}
-          >
-            <div className="inline-flex">
-              <span className="text-xs font-semibold uppercase tracking-tight text-red-500 border border-red-500 rounded-full px-4 py-1.5 bg-rose-500/5">
-                About Me
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-              I design professional <br />
-              <span className="text-red-600">& beautiful websites</span>
-            </h2>
-
-            <div className="mt-4">
-              <p className="text-gray-300 text-base sm:text-md leading-relaxed">
-                I'm a passionate Full Stack Developer who enjoys building
-                modern, fast, and scalable web applications. I focus on solving
-                real-world problems through clean architecture and efficient
-                code. My goal is to create seamless and engaging user
-                experiences using technologies like React, Next.js, and various
-                backend frameworks. I love turning complex ideas into simple,
-                functional, and visually smooth digital products.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-4">
-              {techStack.map((tech, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1 text-xs rounded-full bg-white/5 border hover:border-red-600 border-white/10 text-gray-300"
-                >
-                  {tech}
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="self-start lg:sticky lg:top-28">
+            <Reveal>
+              <SectionLabel index="01">About</SectionLabel>
+            </Reveal>
+            <Reveal delay={80}>
+              <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.035em] text-cream sm:text-4xl lg:text-[2.9rem]">
+                A developer with a{" "}
+                <span className="font-display font-normal italic text-accent">
+                  designer&apos;s eye.
                 </span>
-              ))}
-            </div>
-
-            <div className="pt-6">
-              <LinkButton text="Let's work together" link="/contact" />
-            </div>
+              </h2>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                I care about the details most people never notice — the easing
+                of a transition, the rhythm of a layout, the clarity of an API.
+                That obsession is what makes a product feel effortless.
+              </p>
+            </Reveal>
+            <Reveal delay={240}>
+              <Link
+                href="/about"
+                className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-cream transition-colors hover:text-accent"
+              >
+                More about me
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </Reveal>
           </div>
 
-          <div className="space-y-6">
-            {cards.map((text, idx) => (
-              <div
-                key={idx}
-                className={`p-5 rounded-xl bg-white/5 border border-white/10 transition-all duration-700 ${
-                  inView
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-10"
-                }`}
-                style={{ transitionDelay: `${200 + idx * 100}ms` }}
-              >
-                <p className="text-gray-300 leading-relaxed text-justify">
-                  {text}
-                </p>
-              </div>
-            ))}
+          <div>
+            <Reveal delay={120}>
+              <p className="text-xl leading-relaxed tracking-tight text-cream/90 sm:text-2xl">
+                I&apos;m a full-stack developer who enjoys building modern,
+                fast and scalable web applications — from pixel-perfect
+                interfaces to reliable backends.
+              </p>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-6 text-sm leading-relaxed text-muted sm:text-base">
+                My focus is on solving real-world problems through clean
+                architecture and efficient code. I love turning complex ideas
+                into simple, functional and visually smooth digital products
+                using React, Next.js and Django.
+              </p>
+            </Reveal>
+
+            <div className="mt-10 border-t border-line">
+              {principles.map(({ icon: Icon, title, description }, index) => (
+                <Reveal key={title} delay={260 + index * 90}>
+                  <div className="group flex gap-5 border-b border-line py-6">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-wash text-accent transition-colors duration-300 group-hover:border-accent/30 group-hover:bg-accent/10">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-medium text-cream">
+                        {title}
+                      </h3>
+                      <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-muted">
+                        {description}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </div>

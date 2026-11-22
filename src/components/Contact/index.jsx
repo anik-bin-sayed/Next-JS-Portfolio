@@ -1,8 +1,19 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { FiPhone } from "react-icons/fi";
-import { MdOutlineMailOutline } from "react-icons/md";
+import React, { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  LoaderCircle,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+
+import Reveal from "../ui/Reveal";
+import SectionLabel from "../ui/SectionLabel";
+import SocialIcons from "../ui/SocialIcons";
 
 const initialState = {
   name: "",
@@ -10,31 +21,38 @@ const initialState = {
   message: "",
 };
 
+const contactDetails = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "anikhossen3422@gmail.com",
+    href: "mailto:anikhossen3422@gmail.com",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+880 1616-176409",
+    href: "tel:+8801616176409",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Bangladesh — open to remote",
+    href: null,
+  },
+  {
+    icon: Clock,
+    label: "Response time",
+    value: "Usually within 24 hours",
+    href: null,
+  },
+];
+
 const ContactSection = () => {
   const [formData, setFormData] = useState(initialState);
   const [error, setError] = useState({});
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const [inView, setInView] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    const element = sectionRef.current;
-    if (element) observer.observe(element);
-    return () => {
-      if (element) observer.unobserve(element);
-    };
-  }, []);
 
   const formSpareUrl = `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_KEY}`;
 
@@ -112,149 +130,203 @@ const ContactSection = () => {
     }
   }, [success]);
 
+  const inputClasses =
+    "w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/60 transition-colors focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/20";
+
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full bg-black text-white py-20 md:py-28 overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
+    <section className="relative overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="grid-bg absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_55%_50%_at_50%_0%,#000,transparent)]" />
+        <div className="absolute -top-32 right-[-10%] h-[26rem] w-[26rem] rounded-full bg-accent/10 blur-[140px]" />
+      </div>
 
-      <div className="absolute top-20 left-10 w-72 h-72 bg-rose-500/10 blur-[120px] rounded-full" />
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-indigo-500/10 blur-[130px] rounded-full" />
+      <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-6 sm:pt-36 lg:pb-28 lg:pt-40">
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div>
+            <Reveal>
+              <SectionLabel index="01">Contact</SectionLabel>
+            </Reveal>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
-          <div className="space-y-6">
-            <div
-              className={`inline-flex transition-all duration-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: "100ms" }}
-            >
-              <span className="text-xs font-semibold uppercase tracking-wide text-rose-400 border border-rose-500/30 rounded-full px-4 py-1.5 bg-rose-500/5">
-                Contact
-              </span>
-            </div>
+            <Reveal delay={80}>
+              <h1 className="mt-5 text-4xl font-semibold leading-[1.03] tracking-[-0.04em] text-cream sm:text-5xl lg:text-[3.5rem]">
+                Let&apos;s discuss{" "}
+                <span className="font-display font-normal italic text-accent">
+                  your project.
+                </span>
+              </h1>
+            </Reveal>
 
-            <h2
-              className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-all duration-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: "200ms" }}
-            >
-              LET'S DISCUSS
-              <br />
-              YOUR PROJECT!
-            </h2>
+            <Reveal delay={160}>
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                Have an idea, a question or a role in mind? I&apos;m open to
+                freelance work, collaborations and exciting new projects.
+                Drop a message — I&apos;ll get back to you soon.
+              </p>
+            </Reveal>
 
-            <p
-              className={`text-gray-300 leading-relaxed transition-all duration-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: "300ms" }}
-            >
-              Let’s turn your ideas into reality. I’m open to freelance work,
-              collaborations, and exciting new projects.
-            </p>
+            <Reveal delay={240}>
+              <dl className="mt-10 border-y border-line">
+                {contactDetails.map(
+                  ({ icon: Icon, label, value, href }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-4 border-b border-line py-4 last:border-b-0"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-wash text-accent">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-[0.2em] text-muted">
+                          {label}
+                        </dt>
+                        <dd className="mt-0.5 text-sm text-cream">
+                          {href ? (
+                            <a
+                              href={href}
+                              className="transition-colors hover:text-accent"
+                            >
+                              {value}
+                            </a>
+                          ) : (
+                            value
+                          )}
+                        </dd>
+                      </div>
+                    </div>
+                  ),
+                )}
+              </dl>
+            </Reveal>
 
-            <div
-              className={`space-y-3 pt-4 transition-all duration-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: "400ms" }}
-            >
-              <div className="flex items-center gap-3 text-gray-300">
-                <MdOutlineMailOutline className="w-5 h-5 text-rose-400" />
-                <span>anikbinsayed206@gmail.com</span>
+            <Reveal delay={320}>
+              <div className="mt-8">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted">
+                  Find me online
+                </p>
+                <div className="mt-3">
+                  <SocialIcons />
+                </div>
               </div>
-              <div className="flex items-center gap-3 text-gray-300">
-                <FiPhone className="w-5 h-5 text-rose-400" />
-                <span>+8801616-176409</span>
-              </div>
-            </div>
+            </Reveal>
           </div>
 
-          <div
-            className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 transition-all duration-700 ${
-              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-            style={{ transitionDelay: "500ms" }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-colors"
-                  placeholder="Your name"
-                />
-                {error.name && (
-                  <p className="text-red-400 text-sm mt-1">{error.name}</p>
-                )}
+          <Reveal delay={180}>
+            <div className="relative rounded-[2rem] border border-line bg-ink-800 p-6 shadow-[0_40px_100px_-60px_var(--shadow-color)] sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
+                <div>
+                  <h2 className="text-lg font-medium text-cream">
+                    Send a message
+                  </h2>
+                  <p className="mt-0.5 text-xs text-muted">
+                    Your details stay private.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-success/25 bg-success/10 px-2.5 py-1 text-[11px] text-success">
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" />
+                  Available
+                </span>
               </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-colors"
-                  placeholder="you@example.com"
-                />
-                {error.email && (
-                  <p className="text-red-400 text-sm mt-1">{error.email}</p>
-                )}
-              </div>
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-2 block text-xs font-medium uppercase tracking-[0.14em] text-muted"
+                  >
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(error.name)}
+                    className={inputClasses}
+                    placeholder="Your name"
+                  />
+                  {error.name && (
+                    <p className="mt-1.5 text-xs text-danger">{error.name}</p>
+                  )}
+                </div>
 
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-rose-500/50 focus:ring-1 focus:ring-rose-500/50 transition-colors resize-none"
-                  placeholder="Tell me about your project..."
-                />
-                {error.message && (
-                  <p className="text-red-400 text-sm mt-1">{error.message}</p>
-                )}
-              </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-xs font-medium uppercase tracking-[0.14em] text-muted"
+                  >
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(error.email)}
+                    className={inputClasses}
+                    placeholder="you@example.com"
+                  />
+                  {error.email && (
+                    <p className="mt-1.5 text-xs text-danger">{error.email}</p>
+                  )}
+                </div>
 
-              <button
-                type="submit"
-                className="w-full py-3 px-6 rounded-lg bg-linear-to-r from-rose-500 to-rose-600 text-white font-semibold hover:from-rose-600 hover:to-rose-700 transition-all duration-300 transform focus:outline-none focus:ring-0 focus:ring-offset-0 cursor-pointer"
-              >
-                {loading ? "Sending..." : "SUBMIT"}
-              </button>
-              {success && (
-                <p className="text-green-400 font-medium">{success}</p>
-              )}
-            </form>
-          </div>
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="mb-2 block text-xs font-medium uppercase tracking-[0.14em] text-muted"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    value={formData.message}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(error.message)}
+                    className={`${inputClasses} resize-none`}
+                    placeholder="Tell me about your project..."
+                  />
+                  {error.message && (
+                    <p className="mt-1.5 text-xs text-danger">
+                      {error.message}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-solid px-6 py-3.5 text-sm font-semibold text-on-accent transition-all duration-300 hover:bg-accent-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? (
+                    <>
+                      <LoaderCircle className="h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send message
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+
+                {error.form && (
+                  <p className="text-xs text-danger">{error.form}</p>
+                )}
+
+                {success && (
+                  <p className="flex items-center gap-2 rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-xs text-success">
+                    <Check className="h-4 w-4" />
+                    {success}
+                  </p>
+                )}
+              </form>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
